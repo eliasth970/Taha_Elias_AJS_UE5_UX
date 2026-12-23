@@ -1,65 +1,45 @@
-
 "use strict";
 
 const liste = document.getElementById("liste");
 
 function afficherLivres(tableau) {
-    for (const livre of tableau) {
-        const carte = document.createElement("div");
-        carte.className = "col-md-3 mb-3";
-        carte.innerHTML = `
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">${livre.titre}</h5>
-                    <p class="card-text">${livre.auteur}</p>
-                    <p class="card-text">${livre.annee}</p>
-                </div>
-            </div>
-        `;
-        liste.appendChild(carte);
-    }
+  liste.innerHTML = "";
+  for (const livre of tableau) {
+    const carte = document.createElement("div");
+    carte.className = "col-md-3 mb-3";
+    carte.innerHTML = `
+      <div class="card"><div class="card-body">
+        <h5 class="card-title">${livre.titre}</h5>
+        <p class="card-text">${livre.auteur} · ${livre.annee}</p>
+      </div></div>`;
+    liste.appendChild(carte);
+  }
 }
 
 fetch("livres.json")
-
-.then(function(reponse) {
+  .then(function (reponse) {
     return reponse.json();
-})
+  })
+  .then(function (livres) {
+    afficherLivres(livres);
 
-.then(function(livres) {
-    const boutonRoman = document.getElementById("btn-roman");
-    boutonRoman.addEventListener("click", function() {
-        const romans = livres.filter(function(livre) {
-            return livre.genre === "Roman";
-        });
-        liste.innerHTML = "";
-        afficherLivres(romans);
-    });
+    function filtrer(genre) {
+      const resultat = livres.filter(function (livre) {
+        return livre.genre === genre;
+      });
+      afficherLivres(resultat);
+    }
 
-    const boutonAventure = document.getElementById("btn-aventure");
-    boutonAventure.addEventListener("click", function() {
-        const aventures = livres.filter(function(livre) {
-            return livre.genre === "Aventure";
-        });
-        liste.innerHTML = "";
-        afficherLivres(aventures);
+    document.getElementById("btn-roman").addEventListener("click", function () {
+      filtrer("Roman");
     });
-
-    const boutonConte = document.getElementById("btn-conte");
-    boutonConte.addEventListener("click", function() {
-        const contes = livres.filter(function(livre) {
-            return livre.genre === "Conte";
-        });
-        liste.innerHTML = "";
-        afficherLivres(contes);
+    document.getElementById("btn-aventure").addEventListener("click", function () {
+      filtrer("Aventure");
     });
-
-    const boutonFantastique = document.getElementById("btn-fantastique");
-    boutonFantastique.addEventListener("click", function() {
-        const fantastiques = livres.filter(function(livre) {
-            return livre.genre === "Fantastique";
-        });
-        liste.innerHTML = "";
-        afficherLivres(fantastiques);
+    document.getElementById("btn-conte").addEventListener("click", function () {
+      filtrer("Conte");
     });
-});
+    document.getElementById("btn-fantastique").addEventListener("click", function () {
+      filtrer("Fantastique");
+    });
+  });

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demande</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <style>
+    .erreur { color: red; }
+    .ok { color: green; }
+  </style>
+</head>
+
+<body class="container py-3">
+  <nav class="mb-3">
+    <a href="dashboard.html">Dashboard</a> |
+    <a href="index.html">Livres</a> |
+    <a href="demande.html">Demande</a>
+  </nav>
+
+  <h1>Demande de livre</h1>
+
+  <form id="form-demande" class="mb-3" novalidate>
+    <label for="titre" class="form-label">Titre</label>
+    <input type="text" id="titre" name="titre" class="form-control mb-2" required minlength="2">
+
+    <label for="annee" class="form-label">Année</label>
+    <input type="number" id="annee" name="annee" class="form-control mb-2" required min="1900" max="2027">
+
+    <label for="categorie" class="form-label">Catégorie</label>
+    <select id="categorie" name="categorie" class="form-select mb-2" required>
+      <option value="">Choisir</option>
+      <option value="Romans">Romans</option>
+      <option value="BD">BD</option>
+      <option value="Jeunesse">Jeunesse</option>
+      <option value="Papeterie">Papeterie</option>
+    </select>
+
+    <label for="budget" class="form-label">Budget</label>
+    <input type="number" id="budget" name="budget" class="form-control mb-2" required min="1">
+
+    <button type="submit" class="btn btn-primary">Envoyer</button>
+  </form>
+
+  <p id="message"></p>
+
+  <h2>Mes demandes</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Titre</th>
+        <th>Année</th>
+        <th>Catégorie</th>
+        <th>Budget (CHF)</th>
+      </tr>
+    </thead>
+    <tbody id="liste-demandes"></tbody>
+  </table>
+
+  <script src="demande.js"></script>
+</body>
+
+</html>
